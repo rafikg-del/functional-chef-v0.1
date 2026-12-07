@@ -30,7 +30,7 @@ Pas de threshold gaming : la concordance 7/10 n’est **pas** présentée comme 
 | **LIV-24** Protocole approuvé par le garant scientifique | **DRAFT_NEEDS_EXPERT** | [CLINICAL_VALIDATION_PROTOCOL.md](CLINICAL_VALIDATION_PROTOCOL.md) v0.1, signatures vides | **Garant scientifique : Rafik Gounane** |
 | **LIV-29** RLS activées **et** test d’intrusion basique | **DRAFT_NEEDS_EXPERT** | Politiques dans `supabase/migrations/002_auth_profiles.sql`. API classify/compose en **service role** (bypass). Pas de pentest versé | Dev + testeur sécu (humain) |
 | **LIV-33** Politique de confidentialité publiée | **DRAFT_NEEDS_EXPERT** | `src/app/privacy/page.tsx` v1.0-20260714 — **non relue avocat**. Le bandeau public dit encore « pending avocat/CS » : copy publique non modifiée dans ce lot | **Avocat** |
-| **LIV-36** Audit trail opérationnel | **DRAFT_NEEDS_EXPERT** | Table `audit_log` ; insert constaté sur `/consent`. Classify/compose **n’écrivent pas** l’audit log. Persist sans `professional_id`. Pas de tag version | Dev (puis revue qualité) |
+| **LIV-36** Audit trail opérationnel | **DRAFT_NEEDS_EXPERT** | Table `audit_log` ; `/api/classify` et `/api/compose` **écrivent** l’audit log (`writeAuditLog`, actions `classify.run`/`compose.run`, `engine_version` tagué) dès qu’un acteur authentifié est présent. `/api/demo-compose` (public, sans auth) n’écrit **aucun** audit log. Les consultations ne sont persistées que si `professional_id` est présent (pas de persist « sans professional_id ») | Dev (puis revue qualité) |
 | **LIV-43** CI tests automatisés | **DONE** | `.github/workflows/test.yml` (typecheck + vitest + cas de validation) | — |
 | **LIV-62** Validation médecin implémentée | **DRAFT_NEEDS_EXPERT** | UI dashboard + colonnes `validated_at` ; **fallback mock** si erreur/vide. Pas de preuve E2E prod | Dev + early adopter |
 | **LIV-68** FAQ juridique publiée | **DRAFT_NEEDS_EXPERT** | [FAQ.md](FAQ.md) — relecture avocat + garant scientifique **demandée, non faite** | **Avocat** + **Garant scientifique : Rafik Gounane** |
@@ -54,8 +54,8 @@ LIV-16 quitte BLOCKED_HUMAN : le comité n’est plus le blocage. L’action hum
 | **LIV-25 strate DYSBIOSE ≥ 3** | **BLOCKED_HUMAN** | Pack partiel **1/3** ; interdiction d’inventer des cas |
 | **LIV-26/27** | **DRAFT_NEEDS_EXPERT** | 7/10, C1 80 % non poursuivie, **non signé** par le garant scientifique |
 | **SMQ LIV-11..13** | **DRAFT_NEEDS_EXPERT** | Pack `docs/quality/` brouillon, consultant qualité vacant |
-| **PMID ouverts** | **DRAFT_NEEDS_EXPERT** | LIV-17 : Sievenpiper PMID non résolu ; 27259976 introuvable ; sugar PMID NULL |
-| **Seed mapping 05** | **DRAFT_NEEDS_EXPERT** | Point-virgules prématurés dès la ligne 81 (LIV-17 §7.3) |
+| **PMID ouverts** | **DRAFT_NEEDS_EXPERT** | 2026-12-07 : PMIDs corrigés/validés via NCBI (`npm run validate:pmids`, 23432189 rétracté retiré). Reste ~26 citations « PMID à vérifier » (liste dans [PMIDS_AUDIT.md](PMIDS_AUDIT.md)) ; sugar PMID NULL |
+| **Seed mapping 05** | **DRAFT_NEEDS_EXPERT** | Corrigé 2026-12-07 : seeds 01–06 s'appliquent sur Postgres 17 et sont idempotents (ON CONFLICT) ; reste à valider contenu clinique |
 
 ---
 

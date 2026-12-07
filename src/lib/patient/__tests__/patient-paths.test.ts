@@ -44,3 +44,16 @@ describe('redirectForPatientApiStatus', () => {
     expect(redirectForPatientApiStatus(403, '/patient/plans')).toBeNull();
   });
 });
+
+describe('isPatientPathBlocked', () => {
+  it('blocks patient pages and APIs when disabled, nothing when enabled', async () => {
+    const { isPatientPathBlocked } = await import('../patient-paths');
+    for (const p of ['/patient', '/patient/', '/patient/auth', '/patient/plans/1', '/api/patient', '/api/patient/plans']) {
+      expect(isPatientPathBlocked(p, false)).toBe(true);
+      expect(isPatientPathBlocked(p, true)).toBe(false);
+    }
+    for (const p of ['/', '/dashboard', '/api/compose', '/patientfoo', '/api/patients']) {
+      expect(isPatientPathBlocked(p, false)).toBe(false);
+    }
+  });
+});

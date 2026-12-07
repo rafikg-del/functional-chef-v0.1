@@ -38,5 +38,7 @@ export const MODELS = {
 } as const;
 
 export function selectModel(opts: { complex: boolean }): string {
+  // Cost kill-switch: when set, never route to the COMPLEX (Opus) model.
+  if (process.env.ANTHROPIC_DISABLE_COMPLEX === 'true') return MODELS.PRIMARY;
   return opts.complex ? MODELS.COMPLEX : MODELS.PRIMARY;
 }

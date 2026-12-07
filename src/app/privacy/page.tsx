@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { isPatientB2CEnabled } from '@/lib/flags';
 
 export default function PrivacyPage() {
   return (
@@ -40,7 +41,7 @@ export default function PrivacyPage() {
             <h3 className="font-serif text-lg text-ink-900 mt-4">Données Praticien</h3>
             <ul>
               <li>Nom, email professionnel, numéro RPPS (optionnel)</li>
-              <li>Spécialité, structure d'exercice</li>
+              <li>Spécialité, structure d&apos;exercice</li>
               <li>Journal de connexion</li>
             </ul>
             <h3 className="font-serif text-lg text-ink-900 mt-4">Données Patient</h3>
@@ -52,7 +53,7 @@ export default function PrivacyPage() {
             </ul>
             <p className="text-xs text-ink-500 mt-2">
               <strong>Aucune donnée nominative directe</strong> (nom, prénom, adresse, 
-              numéro de sécurité sociale) n'est stockée dans le système.
+              numéro de sécurité sociale) n&apos;est stockée dans le système.
             </p>
           </section>
 
@@ -60,7 +61,7 @@ export default function PrivacyPage() {
             <h2 className="font-serif text-xl text-ink-900">3. Base légale du traitement</h2>
             <p>Le traitement des données repose sur :</p>
             <ul>
-              <li><strong>Pour les Praticiens</strong> : intérêt légitime + exécution de conditions d'utilisation</li>
+              <li><strong>Pour les Praticiens</strong> : intérêt légitime + exécution de conditions d&apos;utilisation</li>
               <li><strong>Pour les Patients</strong> : consentement explicite (Article 9.2.a RGPD — données de santé)</li>
             </ul>
           </section>
@@ -70,7 +71,7 @@ export default function PrivacyPage() {
             <ul>
               <li><strong>Hébergement</strong> : Supabase (PostgreSQL) — hébergement France/UE</li>
               <li><strong>Chiffrement</strong> : Chiffré au repos (AES-256) et en transit (TLS 1.3)</li>
-              <li><strong>Appels LLM</strong> : Les données transmises à l'API LLM (Anthropic/OpenAI) sont anonymisées. Aucun identifiant patient n'est inclus dans les prompts.</li>
+              <li><strong>Appels LLM</strong> : les données nécessaires au calcul (biomarqueurs, signaux cliniques, âge, sexe, exclusions alimentaires et texte libre saisi, par exemple l&apos;intention de la consultation) sont transmises à notre sous-traitant d&apos;IA, Anthropic. Elles le sont sous forme pseudonymisée : nom, prénom et coordonnées ne sont pas ajoutés aux prompts. Il s&apos;agit de données de santé pseudonymisées, qui restent des données personnelles. Un texte libre peut contenir des informations identifiantes si l&apos;utilisateur les y écrit : évitez d&apos;y mentionner l&apos;identité d&apos;une personne. Les PDF de bilans importés sont lus sur nos serveurs et ne sont pas transmis tels quels à l&apos;IA.</li>
               <li><strong>Authentification</strong> : Supabase Auth avec email + mot de passe ou Magic Link</li>
               <li><strong>RLS</strong> : Un praticien ne peut voir que ses propres patients et consultations</li>
             </ul>
@@ -81,30 +82,32 @@ export default function PrivacyPage() {
             <ul>
               <li>Consultations : <strong>3 ans</strong> après la création</li>
               <li>Profils patients : <strong>5 ans</strong> après la dernière consultation</li>
-              <li>Journal d'audit : <strong>10 ans</strong> (obligation médico-légale)</li>
-              <li>Données Praticien : jusqu'à suppression du compte</li>
+              <li>Journal d&apos;audit : <strong>10 ans</strong> (obligation médico-légale)</li>
+              <li>Données Praticien : jusqu&apos;à suppression du compte</li>
             </ul>
           </section>
 
-          <section>
-            <h2 className="font-serif text-xl text-ink-900">5 bis. Parcours patient autonome</h2>
-            <p>
-              Un espace distinct (<Link href="/patient" className="text-saffron-700 hover:underline">/patient</Link>)
-              permet à une personne de créer un compte, déposer une analyse et
-              recevoir un menu culinaire 7 jours. Ces données (biomarqueurs,
-              allergies, objectifs) sont isolées par compte (<code>auth.uid() = user_id</code>).
-              Un praticien ne lit pas les lignes patient B2C, et inversement.
-              Consentement explicite avant génération. Ce n’est pas un
-              dispositif médical.
-            </p>
-          </section>
+          {isPatientB2CEnabled() && (
+            <section>
+              <h2 className="font-serif text-xl text-ink-900">5 bis. Parcours patient autonome</h2>
+              <p>
+                Un espace distinct (<Link href="/patient" className="text-saffron-700 hover:underline">/patient</Link>)
+                permet à une personne de créer un compte, déposer une analyse et
+                recevoir un menu culinaire 7 jours. Ces données (biomarqueurs,
+                allergies, objectifs) sont isolées par compte (<code>auth.uid() = user_id</code>).
+                Un praticien ne lit pas les lignes patient B2C, et inversement.
+                Consentement explicite avant génération. Ce n’est pas un
+                dispositif médical.
+              </p>
+            </section>
+          )}
 
           <section>
             <p>Vous disposez des droits suivants :</p>
             <ul>
-              <li><strong>Droit d'accès</strong> (Article 15) — obtenir une copie des données</li>
+              <li><strong>Droit d&apos;accès</strong> (Article 15) — obtenir une copie des données</li>
               <li><strong>Droit de rectification</strong> (Article 16) — corriger les données inexactes</li>
-              <li><strong>Droit à l'effacement</strong> (Article 17) — supprimer le compte via <Link href="/dashboard/settings" className="text-saffron-700 hover:underline">Paramètres</Link> ou <code>POST /api/account/delete</code></li>
+              <li><strong>Droit à l&apos;effacement</strong> (Article 17) — supprimer le compte via <Link href="/dashboard/settings" className="text-saffron-700 hover:underline">Paramètres</Link> ou <code>POST /api/account/delete</code></li>
               <li><strong>Droit à la limitation</strong> (Article 18)</li>
               <li><strong>Droit à la portabilité</strong> (Article 20)</li>
             </ul>
@@ -114,11 +117,13 @@ export default function PrivacyPage() {
           <section>
             <h2 className="font-serif text-xl text-ink-900">7. Transferts hors UE</h2>
             <p>
-              Les appels API LLM (Anthropic/OpenAI) peuvent impliquer un transfert de données 
+              Les appels API LLM (Anthropic) peuvent impliquer un transfert de données 
               vers les États-Unis. Ces transferts sont encadrés par les clauses contractuelles 
               types (CCT) de la Commission européenne. Les données transférées sont limitées 
-              aux biomarqueurs et signaux cliniques anonymisés — aucune donnée nominative 
-              directe n'est transmise.
+              aux données nécessaires au calcul (biomarqueurs, signaux cliniques, contexte 
+              minimal), sous forme pseudonymisée : le nom, le prénom et les coordonnées ne 
+              sont pas ajoutés aux prompts. Ces données restent des données personnelles 
+              de santé.
             </p>
           </section>
 

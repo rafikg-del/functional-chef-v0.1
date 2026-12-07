@@ -3,16 +3,21 @@ import { createClient } from '@/lib/supabase/server';
 import { patientAuthFailed } from '@/lib/patient/http';
 import { requirePatientUser } from '@/lib/patient/require-patient';
 import { createPatientPlansDb } from '@/lib/patient/plans-db';
+import { createRateLimiter, rateLimitResponse } from '@/lib/security/rate-limit';
 import { handleRegeneratePlan } from '@/lib/patient/plans-handler';
 
 export const maxDuration = 60;
 
+const limiter = createRateLimiter({ limit: 10, windowMs: 10 * 60 * 1000 });
+
 export async function POST(
-  _request: Request,
+  request: Request,
   { params }: { params: { id: string } }
 ) {
   const auth = await requirePatientUser();
   if (!auth.ok) return patientAuthFailed(auth);
+  const limited = rateLimitResponse(limiter, request.headers);
+  if (limited) return limited;
 
   const db = createPatientPlansDb(createClient(), auth.user.id);
   try {

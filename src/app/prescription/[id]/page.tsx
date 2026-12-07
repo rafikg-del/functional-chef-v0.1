@@ -72,7 +72,7 @@ const MOCK = {
       rationale: '↓ AUC glucose 2h de 20 % par inhibition de l\'α-amylase salivaire',
       effect: '-20 % AUC glucose postprandial',
       references: [
-        { type: 'meta-analysis', citation: 'Shishehbor 2017, J Funct Foods, n=11 RCT', pmid: '28287520' },
+        { type: 'meta-analysis', citation: 'Shishehbor 2017, Diabetes Res Clin Pract, méta-analyse', pmid: '28292654' },
       ],
     },
     {
@@ -83,8 +83,7 @@ const MOCK = {
       rationale: '↓ pic glycémique 29 % via ralentissement vidange gastrique + ↑ GLP-1',
       effect: '-29 % pic glucose postprandial',
       references: [
-        { type: 'RCT crossover', citation: 'Shukla 2015, Diabetes Care', pmid: '26370069' },
-        { type: 'RCT crossover', citation: 'Tricò 2024, Am J Clin Nutr', pmid: '38522468' },
+        { type: 'essai croisé (lettre)', citation: 'Shukla 2015, Diabetes Care', pmid: '26106234' },
       ],
     },
     {
@@ -95,8 +94,8 @@ const MOCK = {
       rationale: '↑ sensibilité insulinique via MUFA + oléocanthal (anti-inflammatoire COX-1/COX-2)',
       effect: '↑ adiponectine, ↓ HOMA-IR',
       references: [
-        { type: 'meta-analysis', citation: 'Schwingshackl 2017, Lipids Health Dis, n=31 RCT', pmid: '28335762' },
-        { type: 'RCT PREDIMED', citation: 'Estruch 2013, N Engl J Med', pmid: '23432189' },
+        { type: 'meta-analysis', citation: 'Schwingshackl 2017, Nutr Diabetes, méta-analyse', pmid: '28394365' },
+        { type: 'RCT PREDIMED', citation: 'Estruch 2018, N Engl J Med (PREDIMED, republication)', pmid: '29897866' },
       ],
     },
     {
@@ -107,7 +106,7 @@ const MOCK = {
       rationale: '↓ LDL, ↓ HbA1c via MUFA + fibres + arginine + polyphénols',
       effect: '↓ LDL -7 %, ↓ HbA1c -0.07 %',
       references: [
-        { type: 'meta-analysis', citation: 'Afshin 2014, Am J Clin Nutr, n=61 RCT', pmid: '24717358' },
+        { type: 'meta-analysis', citation: 'Afshin 2014, Am J Clin Nutr', pmid: '24898241' },
       ],
     },
     {
@@ -118,7 +117,7 @@ const MOCK = {
       rationale: '↓ HbA1c -0.48 % via fibres fermentescibles + amidon résistant + protéines',
       effect: '↓ HbA1c -0.48 %, ↓ LDL -0.27 mmol/L',
       references: [
-        { type: 'meta-analysis', citation: 'Sievenpiper 2009, Diabetologia, n=41 RCT', pmid: '19655120' },
+        { type: 'meta-analysis', citation: 'Sievenpiper 2009, Diabetologia', pmid: '19526214' },
       ],
     },
     {
@@ -129,7 +128,7 @@ const MOCK = {
       rationale: '↑ Omega-3 Index, ↓ CRP via résolvines et protectines (SPMs)',
       effect: '↓ CRP -15 à -20 %, ↑ Omega-3 Index +2-3 %',
       references: [
-        { type: 'RCT', citation: 'Calder 2018, Mol Nutr Food Res', pmid: '29345063' },
+        { type: 'review', citation: 'Calder 2018, Proc Nutr Soc, revue', pmid: '29039280' },
       ],
     },
     {
@@ -140,7 +139,7 @@ const MOCK = {
       rationale: '↓ insuline à jeun via alignement circadien + ↑ AMPK + autophagie hépatique',
       effect: '↓ HOMA-IR, ↓ insuline à jeun',
       references: [
-        { type: 'RCT crossover', citation: 'Sutton 2018, Cell Metab', pmid: '30122554' },
+        { type: 'RCT crossover', citation: 'Sutton 2018, Cell Metab', pmid: '29754952' },
       ],
     },
   ],
@@ -236,13 +235,13 @@ const MOCK = {
   references_generales: [
     { section: 'Méthode des bottlenecks', citation: 'Functional Chef, modèle causal IFD v0.2 (IR → INFLAM → DYSBIOSE)' },
     { section: 'Cadre EBM tiering', citation: 'Classification T1/T2/T3 adaptée de Oxford Centre for Evidence-Based Medicine (OCEBM 2011)' },
-    { section: 'Vinaigre pré-prandial', citation: 'Shishehbor 2017, J Funct Foods 32: 1-15', pmid: '28287520' },
-    { section: 'Séquence alimentaire', citation: 'Shukla 2015, Diabetes Care 38(7): e98-e99', pmid: '26370069' },
-    { section: 'Régime méditerranéen + EVOO', citation: 'Estruch 2013, N Engl J Med 368(14): 1279-1290', pmid: '23432189' },
-    { section: 'Olégineux et santé métabolique', citation: 'Afshin 2014, Am J Clin Nutr 100(1): 278-288', pmid: '24717358' },
-    { section: 'Légumineuses et HbA1c', citation: 'Sievenpiper 2009, Diabetologia 52(8): 1479-1495', pmid: '19655120' },
-    { section: 'Omega-3 et inflammation', citation: 'Calder 2018, Mol Nutr Food Res 62(15): e1700940', pmid: '29345063' },
-    { section: 'Fenêtre alimentaire 12h', citation: 'Sutton 2018, Cell Metab 27(6): 1212-1221', pmid: '30122554' },
+    { section: 'Vinaigre pré-prandial', citation: 'Shishehbor 2017, Diabetes Res Clin Pract 127: 1-9', pmid: '28292654' },
+    { section: 'Séquence alimentaire', citation: 'Shukla 2015, Diabetes Care 38(7): e98-e99', pmid: '26106234' },
+    { section: 'Régime méditerranéen + EVOO', citation: 'Estruch 2018, N Engl J Med 378(25): e34', pmid: '29897866' },
+    { section: 'Olégineux et santé métabolique', citation: 'Afshin 2014, Am J Clin Nutr 100(1): 278-288', pmid: '24898241' },
+    { section: 'Légumineuses et HbA1c', citation: 'Sievenpiper 2009, Diabetologia 52(8): 1479-1495', pmid: '19526214' },
+    { section: 'Omega-3 et inflammation', citation: 'Calder 2018, Proc Nutr Soc 77(1): 52-72', pmid: '29039280' },
+    { section: 'Fenêtre alimentaire 12h', citation: 'Sutton 2018, Cell Metab 27(6): 1212-1221', pmid: '29754952' },
   ],
 
   warnings: [
@@ -306,7 +305,7 @@ export default function PrescriptionPage() {
               <p className="font-medium text-neutral-700">{new Date(c.issued_at).toLocaleDateString('fr-FR', { dateStyle: 'long' })}</p>
             </div>
             <div className="bg-neutral-50 border rounded p-2">
-              <p className="text-[8px] uppercase tracking-wider text-neutral-500 font-medium">Valide jusqu'au</p>
+              <p className="text-[8px] uppercase tracking-wider text-neutral-500 font-medium">Valide jusqu&apos;au</p>
               <p className="font-medium text-neutral-700">{new Date(c.valid_until).toLocaleDateString('fr-FR', { dateStyle: 'long' })}</p>
             </div>
           </div>
@@ -578,7 +577,7 @@ export default function PrescriptionPage() {
                     <li key={i} className="text-[11px]">{cr}</li>
                   ))}
                 </ul>
-                <p className="font-medium text-blue-800 mt-2 mb-0.5">Critères d'escalade</p>
+                <p className="font-medium text-blue-800 mt-2 mb-0.5">Critères d&apos;escalade</p>
                 <ul className="list-disc list-inside space-y-0.5">
                   {c.follow_up.escalation_triggers.map((et: string, i: number) => (
                     <li key={i} className="text-[11px]">{et}</li>
@@ -630,7 +629,7 @@ export default function PrescriptionPage() {
               <div className="text-right">
                 <p className="text-[9px] uppercase tracking-wider text-neutral-500 font-medium mb-0.5">Date et validité</p>
                 <p className="font-medium">Émis le {new Date(c.issued_at).toLocaleDateString('fr-FR', { dateStyle: 'long' })}</p>
-                <p className="text-[11px] text-neutral-600">Valide jusqu'au {new Date(c.valid_until).toLocaleDateString('fr-FR', { dateStyle: 'long' })}</p>
+                <p className="text-[11px] text-neutral-600">Valide jusqu&apos;au {new Date(c.valid_until).toLocaleDateString('fr-FR', { dateStyle: 'long' })}</p>
                 <div className="mt-3 space-y-0.5">
                   <p className="text-[9px] text-neutral-400 font-mono">Doc: {c.document_id}</p>
                   <p className="text-[9px] text-neutral-400 font-mono">Engine: {c.engine_version}</p>

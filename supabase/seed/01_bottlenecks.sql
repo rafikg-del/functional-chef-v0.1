@@ -29,4 +29,5 @@ INSERT INTO bottlenecks (id, name, display_name_fr, display_name_en, description
   'Altération composition microbiote intestinal : ↓ diversité, ↓ butyrate-producteurs, ↑ Proteobacteria, perte intégrité barrière.',
   3,
   '≥2 critères cliniques majeurs persistants ≥3 mois + ≥1 facteur historique aggravant'
-);
+)
+ON CONFLICT (id) DO NOTHING;

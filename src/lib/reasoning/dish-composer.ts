@@ -62,10 +62,13 @@ function stripFences(text: string): string {
   return m ? m[1].trim() : trimmed;
 }
 
-export async function composeDish(input: ComposerInput): Promise<ComposerOutput> {
-  // Triple co-dominance or unusual patterns → use Opus
+export async function composeDish(
+  input: ComposerInput,
+  opts: { allowComplex?: boolean } = {}
+): Promise<ComposerOutput> {
+  // Triple co-dominance or unusual patterns → use Opus (unless the caller forbids it, e.g. public demo)
   const triggeredCount = input.classification.scores.filter((s) => s.triggered).length;
-  const useComplex = triggeredCount >= 3;
+  const useComplex = (opts.allowComplex ?? true) && triggeredCount >= 3;
   const model = selectModel({ complex: useComplex });
 
   const userMessage = buildUserMessage(input);
@@ -75,7 +78,7 @@ export async function composeDish(input: ComposerInput): Promise<ComposerOutput>
   try {
     response = await getAnthropicClient().messages.create({
       model,
-      max_tokens: 4096,
+      max_tokens: 8192,
       system: SYSTEM_PROMPT,
       messages: [{ role: 'user', content: userMessage }],
     });

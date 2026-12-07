@@ -45,7 +45,7 @@ INSERT INTO bioavailability_synergies (molecule_a, molecule_b, matrix_required, 
   'Conversion glucoraphanine → sulforaphane nécessite myrosinase active. Détruite à >70°C de cuisson prolongée.',
   'Activation requise',
   'T2',
-  'Vermeulen 2008 PMID 18975959',
+  'Vermeulen 2008 PMID 18950181',
   true,
   'Brocoli vapeur ≤4 min OU cru ; OU ajout moutarde fraîche (myrosinase exogène) si crucifère cuit'
 ),
@@ -138,4 +138,5 @@ INSERT INTO bioavailability_synergies (molecule_a, molecule_b, matrix_required, 
   'Données mécanistiques + cas isolés',
   false,
   'Pertinence clinique : très limitée en alimentation normale. Cuisson désactive partiellement les goitrogènes. Modérer si hypothyroïdie sévère + apport iodé bas.'
-);
+)
+ON CONFLICT DO NOTHING;

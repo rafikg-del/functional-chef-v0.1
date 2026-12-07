@@ -15,7 +15,7 @@ import { z } from 'zod';
 import { createServiceClient } from '@/lib/supabase/server';
 import { classifyBottlenecks } from '@/lib/reasoning/bottleneck-classifier';
 import type { Bottleneck, BiomarkerThreshold, PatientProfile } from '@/lib/reasoning/types';
-import { getSessionActor } from '@/lib/security/actor';
+import { requireSessionActor } from '@/lib/security/actor';
 import { writeAuditLog } from '@/lib/security/audit';
 
 const PatientSchema = z.object({
@@ -45,6 +45,14 @@ const PatientSchema = z.object({
 });
 
 export async function POST(req: NextRequest) {
+  // Auth first (defense in depth: middleware also gates this route).
+  const auth = await requireSessionActor();
+  if (!auth.ok) return NextResponse.json({ error: auth.error }, { status: auth.status });
+  if (!auth.professional) {
+    return NextResponse.json({ error: 'Professional profile required' }, { status: 403 });
+  }
+  const { professional } = auth;
+
   let payload: unknown;
   try {
     payload = await req.json();
@@ -61,6 +69,7 @@ export async function POST(req: NextRequest) {
   }
 
   const patient = parsed.data as PatientProfile;
+  // Service client only after auth (reference reads + audit write, as before).
   const supabase = createServiceClient();
 
   const { data: bottlenecks, error: bErr } = await supabase
@@ -83,20 +92,17 @@ export async function POST(req: NextRequest) {
     thresholds as BiomarkerThreshold[]
   );
 
-  const actor = await getSessionActor();
-  if (actor.user) {
-    await writeAuditLog(supabase, {
-      professional_id: actor.professional?.id ?? null,
-      user_id: actor.user.id,
-      action: 'classify.run',
-      entity_type: 'classification',
-      metadata: {
-        dominant: result.dominant,
-        co_dominant: result.co_dominant,
-        triggered: result.scores.filter((s) => s.triggered).map((s) => s.bottleneck_id),
-      },
-    });
-  }
+  await writeAuditLog(supabase, {
+    professional_id: professional.id,
+    user_id: auth.user.id,
+    action: 'classify.run',
+    entity_type: 'classification',
+    metadata: {
+      dominant: result.dominant,
+      co_dominant: result.co_dominant,
+      triggered: result.scores.filter((s) => s.triggered).map((s) => s.bottleneck_id),
+    },
+  });
 
   return NextResponse.json(result);
 }

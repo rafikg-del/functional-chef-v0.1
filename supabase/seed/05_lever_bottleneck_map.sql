@@ -78,8 +78,7 @@ INSERT INTO lever_bottleneck_map (lever_id, bottleneck_id, tier_for_bottleneck, 
 ('L_FIBER_30G',              'IR',       'T1', 12, 'Reynolds 2019 : ↓ HbA1c, ↑ satiété'),
 ('L_FIBER_30G',              'INFLAM',   'T1', 14, 'Effet anti-inflammatoire systémique'),
 ('L_AVOID_ARTIFICIAL_SWEETENERS','DYSBIOSE','T2', 25, 'Suez 2014/2022 : signal défavorable sous-population'),
-('L_BONE_BROTH',             'DYSBIOSE', 'T3', 45, 'Mécanistique, soutien barrière');
-
+('L_BONE_BROTH',             'DYSBIOSE', 'T3', 45, 'Mécanistique, soutien barrière'),
 -- =====================================================================
 -- Seed 05b — Lever × Bottleneck mapping for the 35 new levers (v0.2)
 -- =====================================================================
@@ -205,8 +204,8 @@ INSERT INTO lever_bottleneck_map (lever_id, bottleneck_id, tier_for_bottleneck, 
 -- Chrome nutritionnel
 ('L_CHROMIUM_SUPP',            'IR',       'T1', 25, 'Suksomboon 2014 : ↑ sensibilité insulinique. Alimentaire : coeur betterave, brocoli, jaune oeuf'),
 -- Psyllium fibres solubles
-('L_PSYLLIUM_FIBER',           'IR',       'T1', 20, 'Anderson 1991 : ↓ HbA1c -0.3%, ↓ LDL -12% via viscosité'),
-('L_PSYLLIUM_FIBER',           'DYSBIOSE', 'T1', 25, '↑ SCFA butyrate via fermentation colique. Complémente L_FIBER_30G'),
+('L_PSYLLIUM_FIBER_ANDERSON',           'IR',       'T1', 20, 'Anderson 1991 : ↓ HbA1c -0.3%, ↓ LDL -12% via viscosité'),
+('L_PSYLLIUM_FIBER_ANDERSON',           'DYSBIOSE', 'T1', 25, '↑ SCFA butyrate via fermentation colique. Complémente L_FIBER_30G'),
 -- Inositol alimentaire
 ('L_INOSITOL_FOOD',            'IR',       'T1', 22, 'Unfer 2017 méta SOPK : ↓ HOMA-IR, ↓ testostérone libre. Prioritaire si pcos_adipose'),
 ('L_INOSITOL_FOOD',            'INFLAM',   'T2', 30, 'Effet anti-inflammatoire indirect via ↓ hyperinsulinémie'),
@@ -247,7 +246,7 @@ INSERT INTO lever_bottleneck_map (lever_id, bottleneck_id, tier_for_bottleneck, 
 ('L_NAC_FOOD',                 'DYSBIOSE', 'T3', 35, '↑ glutathion muqueux → protection barrière intestinale. Mécanistique.'),
 
 -- Sommeil
-('L_SLEEP_HYGIENE',           'INFLAM',   'T1', 8,  'Irwin 2016 : le sommeil régule l\'inflammation via ↓ NF-κB et ↑ activité vagale.'),
+('L_SLEEP_HYGIENE',           'INFLAM',   'T1', 8,  'Irwin 2016 : le sommeil régule l''inflammation via ↓ NF-κB et ↑ activité vagale.'),
 ('L_SLEEP_HYGIENE',           'IR',       'T1', 10, '↓ cortisol, ↑ GH → ↓ HOMA-IR. La privation de sommeil ↑ insulinorésistance de 30% en 1 nuit.'),
 ('L_SLEEP_HYGIENE',           'DYSBIOSE', 'T2', 20, 'Le sommeil régule le microbiote via axe circadien. Perturbation → dysbiose.'),
 
@@ -260,8 +259,7 @@ INSERT INTO lever_bottleneck_map (lever_id, bottleneck_id, tier_for_bottleneck, 
 ('L_MCT_COCONUT',             'DYSBIOSE', 'T3', 40, 'MCT à dose modérée = substrat fermentation limité. Peut irriter si SIBO.'),
 
 -- Huile d'onagre/bourrache (GLA)
-('L_BORAGE_GLA',              'INFLAM',   'T2', 26, 'GLA → DHGL/DGLA → PGE1. Antagoniste PGE2. Voie anti-inflammatoire non ω-3.');
--- CLA (conjugated linoleic acid)
+('L_BORAGE_GLA',              'INFLAM',   'T2', 26, 'GLA → DHGL/DGLA → PGE1. Antagoniste PGE2. Voie anti-inflammatoire non ω-3.'),-- CLA (conjugated linoleic acid)
 ('L_CLA_GRASSFED', 'IR', 'T3', 38, 'CLA ruminants herbe. Donnees animales surtout. ↓ masse grasse modeste.'),
 
 -- Whole food baseline (anti-transformation)
@@ -271,44 +269,35 @@ INSERT INTO lever_bottleneck_map (lever_id, bottleneck_id, tier_for_bottleneck, 
 
 -- B-complex actif (méthylation)
 ('L_B_COMPLEX_ACTIVE',       'INFLAM',   'T2', 20, 'Formes actives B12, B6, folate, B2 = cofacteurs MTHFR, MTR, CBS. ↓ homocystéine.'),
-('L_B_COMPLEX_ACTIVE',       'IR',       'T3', 32, '↓ homocystéine → ↓ inflammation → ↓ IR indirect.');
-
+('L_B_COMPLEX_ACTIVE',       'IR',       'T3', 32, '↓ homocystéine → ↓ inflammation → ↓ IR indirect.'),
 -- L-carnitine — transport AG mitochondrial
-('L_CARNITINE',               'IR',       'T2', 30, 'Carnitine 1000 mg 3x/j + CoQ10 400 mg/j. Transport AG → mitochondrie + protection stress oxydatif. Protocole combiné obligatoire Ch11.');
-
+('L_CARNITINE',               'IR',       'T2', 30, 'Carnitine 1000 mg 3x/j + CoQ10 400 mg/j. Transport AG → mitochondrie + protection stress oxydatif. Protocole combiné obligatoire Ch11.'),
 -- Vitamine C
-('L_VITAMIN_C',               'INFLAM',   'T2', 21, 'Cofacteur D5D/D6D. Antioxydant plasmatique. Synergie Zn, Vit E. Sources : poivron, kiwi, agrumes, brocoli.');
-
+('L_VITAMIN_C',               'INFLAM',   'T2', 21, 'Cofacteur D5D/D6D. Antioxydant plasmatique. Synergie Zn, Vit E. Sources : poivron, kiwi, agrumes, brocoli.'),
 -- Lait récupération post-exercice
-('L_MILK_RECOVERY',           'IR',       'T3', 34, 'Lait = glucides + protéines + électrolytes. Surpasse boissons sportives pour réhydratation post-exercice. Naderi 2025.');
-
+('L_MILK_RECOVERY',           'IR',       'T3', 34, 'Lait = glucides + protéines + électrolytes. Surpasse boissons sportives pour réhydratation post-exercice. Naderi 2025.'),
 -- Créatine
 ('L_CREATINE',                'IR',       'T3', 33, '↑ synthèse glycogène post-exercice. 5g/j. Naderi 2025 Sports Med.'),
 -- Bicarbonate de sodium
-('L_SODIUM_BICARB',           'INFLAM',   'T3', 40, 'Tampon acido-basique. 0.2-0.3 g/kg post-ex. Gough 2017.');
-
+('L_SODIUM_BICARB',           'INFLAM',   'T3', 40, 'Tampon acido-basique. 0.2-0.3 g/kg post-ex. Gough 2017.'),
 -- Timing carbs post-exercice
-('L_CARBS_POSTEXERCISE',      'IR',       'T3', 36, 'Fenêtre 30-60 min post-exercice. 1-1.2 g/kg glucides IG élevé. Ivy 1988, Naderi 2025.');
-
+('L_CARBS_POSTEXERCISE',      'IR',       'T3', 36, 'Fenêtre 30-60 min post-exercice. 1-1.2 g/kg glucides IG élevé. Ivy 1988, Naderi 2025.'),
 -- Alpha-lipoic acid — antioxydant mitochondrial
 ('L_ALA_ANTIOXIDANT',         'INFLAM',   'T2', 23, 'Recycle E, C, GSH. ↑ sensibilité insulinique. Synergie CoQ10 + L-carnitine.'),
 ('L_ALA_ANTIOXIDANT',         'IR',       'T3', 34, '↑ sensibilité insulinique via ↓ stress oxydatif mitochondrial.'),
 -- Jeûne 12-13h — biogenèse mitochondriale
 ('L_FAST_12H_MITO',           'IR',       'T2', 25, 'Jeûne 12-13h/nuit → AMPK + SIRT1 → biogenèse mitochondriale. ↑ flexibilité métabolique.'),
 ('L_FAST_12H_MITO',           'INFLAM',   'T3', 32, 'Autophagie → ↓ inflammation bas grade.'),
-('L_FAST_12H_MITO',           'DYSBIOSE', 'T3', 38, 'Jeûne 12h → reposer microbiote → ↓ perméabilité.');
-
+('L_FAST_12H_MITO',           'DYSBIOSE', 'T3', 38, 'Jeûne 12h → reposer microbiote → ↓ perméabilité.'),
 -- Vitamine E mixte
 ('L_VITAMIN_E_SUPP',          'INFLAM',   'T2', 24, 'Antioxydant membranaire. 200-400 UI/j tocopherols + tocotrienols. Synergie C, ALA.'),
 -- Grape seed extract
 ('L_GRAPESEED_POLY',          'INFLAM',   'T3', 38, 'Proanthocyanidines. Antioxydant puissant. 50-150 mg/j.'),
 ('L_GRAPESEED_POLY',          'DYSBIOSE', 'T3', 42, '↓ inflammation intestinale. Protection muqueuse.'),
 -- Luteine + Zeaxanthine
-('L_LUTEIN_EYES',             'INFLAM',   'T3', 39, 'Carotenoides maculaires. Protection retine et inflammation oculaire. 10-20 mg/j luteine.');
-
+('L_LUTEIN_EYES',             'INFLAM',   'T3', 39, 'Carotenoides maculaires. Protection retine et inflammation oculaire. 10-20 mg/j luteine.'),
 -- Phosphatidylsérine — membranes neuronales
-('L_PS_COGNITION',            'INFLAM',   'T3', 37, 'PS 100-200 mg ×2/j prev. 300-600 mg ×2/j post-TBI. Synergie DHA 2-4g/j + PC. Protection membrane neuronale.');
-
+('L_PS_COGNITION',            'INFLAM',   'T3', 37, 'PS 100-200 mg ×2/j prev. 300-600 mg ×2/j post-TBI. Synergie DHA 2-4g/j + PC. Protection membrane neuronale.'),
 -- Milk thistle — hépatoprotecteur
 ('L_MILK_THISTLE',            'INFLAM',   'T2', 19, 'Silymarine 200-600 mg/j. Hepatoprotecteur. ↑ glutathion hepatique. Synergie cruciferes.'),
 -- Whey protein — précurseur glutathion
@@ -318,20 +307,18 @@ INSERT INTO lever_bottleneck_map (lever_id, bottleneck_id, tier_for_bottleneck, 
 ('L_TAURINE_DETOX',           'INFLAM',   'T3', 36, '500 mg ×2/j. Conjugaison biliaire (phase II). Antioxydant mitochondrial.'),
 -- Glycine — glutathion + sommeil
 ('L_GLYCINE_DETOX',           'INFLAM',   'T3', 35, '500 mg ×2/j detox ou 3g coucher sommeil. Glutathion + conjugaison biliaire.'),
-('L_GLYCINE_DETOX',           'DYSBIOSE', 'T3', 44, 'Glycine → collagene → barriere intestinale. Bouillon d\'os = deja L_BONE_BROTH.');
-
+('L_GLYCINE_DETOX',           'DYSBIOSE', 'T3', 44, 'Glycine → collagene → barriere intestinale. Bouillon d''os = deja L_BONE_BROTH.'),
 -- Ail Kyolic — détox
 ('L_GARLIC_KYOLIC',           'INFLAM',   'T2', 20, 'Ail cru/fermente. Active phase II, chelate metaux lourds. 3-4 gousses/j.'),
 ('L_GARLIC_KYOLIC',           'DYSBIOSE', 'T3', 41, 'Ail = prebiotique + antimicrobien moderation.'),
 -- Omega-3 haute dose
-('L_OMEGA3_HIGH_DOSE',        'INFLAM',   'T2', 15, 'SI CRP>1 ou AA/EPA>5: 2000-5000 mg/j EPA+DHA. SINON: 1g/j entretien. Resolvines SPM. Cure 12 sem puis reevaluer.');
-('L_OMEGA3_HIGH_DOSE',        'IR',       'T3', 29, '↓ TG, ↑ EPA membranaire → ↓ IR.'),
+('L_OMEGA3_HIGH_DOSE',        'INFLAM',   'T2', 15, 'SI CRP>1 ou AA/EPA>5: 2000-5000 mg/j EPA+DHA. SINON: 1g/j entretien. Resolvines SPM. Cure 12 sem puis reevaluer.'),('L_OMEGA3_HIGH_DOSE',        'IR',       'T3', 29, '↓ TG, ↑ EPA membranaire → ↓ IR.'),
 -- Romarin
-('L_ROSEMARY_DETOX',          'INFLAM',   'T3', 33, '200-500 mg/j extrait. Active phase II. Synergie curcumine.');
-
+('L_ROSEMARY_DETOX',          'INFLAM',   'T3', 33, '200-500 mg/j extrait. Active phase II. Synergie curcumine.'),
 -- Sauna
 ('L_SAUNA_DETOX',             'INFLAM',   'T2', 17, 'Sudation → elimination toxines liposolubles. ↑ glutathion, ↑ HSP70. 10-20 min 1-3x/sem.'),
 -- Chlorella
 ('L_CHLORELLA_DETOX',         'INFLAM',   'T3', 34, 'Chele metaux lourds. ↑ glutathion. 3-6 g/j parois brisees.'),
 -- MSM
-('L_MSM_DETOX',               'INFLAM',   'T3', 32, 'Soufre organique → glutathion + phase II. 1-3 g/j. Articulations.');
+('L_MSM_DETOX',               'INFLAM',   'T3', 32, 'Soufre organique → glutathion + phase II. 1-3 g/j. Articulations.')
+ON CONFLICT (lever_id, bottleneck_id) DO NOTHING;

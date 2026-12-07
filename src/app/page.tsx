@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { isPatientB2CEnabled } from '@/lib/flags';
 import { NonDmNotice } from '@/components/NonDmNotice';
 
 export const metadata: Metadata = {
@@ -193,9 +194,11 @@ export default function HomePage() {
             <Link href="/auth" className="hover:text-ink-700 transition-colors">
               Connexion
             </Link>
-            <Link href="/patient" className="hover:text-ink-700 transition-colors">
-              Espace patient
-            </Link>
+            {isPatientB2CEnabled() && (
+              <Link href="/patient" className="hover:text-ink-700 transition-colors">
+                Espace patient
+              </Link>
+            )}
             <a
               href="https://github.com/rafikg-del/functional-chef-v0.1/blob/main/docs/FAQ.md"
               className="hover:text-ink-700 transition-colors"

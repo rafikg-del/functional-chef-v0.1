@@ -29,7 +29,7 @@ function jsonRequest(url: string, body: unknown): NextRequest {
 
 function pdfRequest(): NextRequest {
   const form = new FormData();
-  form.set('file', new File([new Uint8Array([1, 2, 3])], 'lab.pdf', { type: 'application/pdf' }));
+  form.set('file', new File(['%PDF-1.4 test'], 'lab.pdf', { type: 'application/pdf' }));
   return new NextRequest('http://localhost/api/patient/parse-lab', {
     method: 'POST',
     body: form,

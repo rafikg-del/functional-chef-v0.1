@@ -106,7 +106,7 @@ export default function ConsentPage() {
           <ul className="space-y-2">
             <li><strong>Traitement des données de santé</strong> — Les biomarqueurs et signaux cliniques que vous soumettez sont traités par Functional Chef pour générer des prescriptions culinaires personnalisées.</li>
             <li><strong>Hébergement sécurisé</strong> — Les données sont hébergées sur Supabase (PostgreSQL, chiffré au repos et en transit, hébergement France/UE).</li>
-            <li><strong>Non-partage</strong> — Aucune donnée patient n&apos;est partagée avec des tiers. Les appels API LLM (Anthropic/OpenAI) sont anonymisés (pas de PHI dans les prompts).</li>
+            <li><strong>Sous-traitants</strong> — Les données nécessaires au calcul (biomarqueurs, signaux cliniques, contexte clinique minimal) sont transmises à notre sous-traitant d&apos;IA (Anthropic) sous forme pseudonymisée : nom, prénom et coordonnées ne sont pas ajoutés aux prompts. Il s&apos;agit de données de santé pseudonymisées, qui restent des données personnelles. Ne saisissez pas d&apos;informations identifiantes dans les champs de texte libre.</li>
             <li><strong>Traçabilité</strong> — Chaque consultation est horodatée et liée à votre compte. Une piste d&apos;audit complète est conservée 10 ans (obligation médico-légale).</li>
             <li><strong>Droit à l&apos;oubli</strong> — Vous pouvez supprimer votre compte et toutes les données associées à tout moment.</li>
           </ul>

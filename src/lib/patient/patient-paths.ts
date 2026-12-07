@@ -4,6 +4,15 @@ export function isPatientPath(pathname: string): boolean {
   return pathname === '/patient' || pathname.startsWith('/patient/');
 }
 
+export function isPatientApiPath(pathname: string): boolean {
+  return pathname === '/api/patient' || pathname.startsWith('/api/patient/');
+}
+
+/** True when the B2C space is disabled and this path (page or API) must 404. */
+export function isPatientPathBlocked(pathname: string, enabled: boolean): boolean {
+  return !enabled && (isPatientPath(pathname) || isPatientApiPath(pathname));
+}
+
 function stripTrailingSlash(pathname: string): string {
   if (pathname.length > 1 && pathname.endsWith('/')) {
     return pathname.replace(/\/+$/, '');

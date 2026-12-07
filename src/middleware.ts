@@ -1,6 +1,8 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
+import { isPatientB2CEnabled } from '@/lib/flags';
 import {
+  isPatientPathBlocked,
   isProtectedPatientPath,
   isPublicPatientPath,
   patientAuthRedirectPath,
@@ -9,6 +11,15 @@ import {
 
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
+
+  // Pilot: B2C patient space hidden unless NEXT_PUBLIC_PATIENT_B2C_ENABLED=true.
+  if (isPatientPathBlocked(pathname, isPatientB2CEnabled())) {
+    if (pathname.startsWith('/api/')) {
+      return NextResponse.json({ error: 'Not found' }, { status: 404 });
+    }
+    // Rewrite to a path that doesn't exist → Next renders its 404 page with status 404.
+    return NextResponse.rewrite(new URL('/__patient-disabled', request.url), { status: 404 });
+  }
 
   // Skip auth for public pages
   if (pathname.startsWith('/prescription') ||
@@ -26,6 +37,11 @@ export async function middleware(request: NextRequest) {
   const supabaseReady =
     Boolean(supabaseUrl && supabaseAnon) && !supabaseUrl!.includes('YOUR_PROJECT');
 
+  const unauthorizedApi = () => NextResponse.json({ error: 'Authentication required' }, { status: 401 });
+  // API routes answer 401 JSON (never a redirect) without a session.
+  const isProtectedApi = ['/api/compose', '/api/classify'].some(
+    (path) => pathname === path || pathname.startsWith(`${path}/`)
+  );
   const protectedPaths = ['/dashboard', '/consultation'];
   const isProtected = protectedPaths.some((path) => pathname.startsWith(path));
   // Public patient routes: /patient and /patient/auth. All other /patient/* require a session.
@@ -33,6 +49,7 @@ export async function middleware(request: NextRequest) {
 
   // Marketing + demo must stay up even if Auth is not configured yet.
   if (!supabaseReady) {
+    if (isProtectedApi) return unauthorizedApi();
     if (patientProtected) {
       return NextResponse.redirect(new URL(patientAuthRedirectPath(pathname), request.url));
     }
@@ -68,6 +85,8 @@ export async function middleware(request: NextRequest) {
 
   const { data: { user } } = await supabase.auth.getUser();
 
+  if (isProtectedApi && !user) return unauthorizedApi();
+
   if (patientProtected && !user) {
     return NextResponse.redirect(new URL(patientAuthRedirectPath(pathname), request.url));
   }
@@ -95,6 +114,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|demo|beta|privacy|api/classify|api/compose|api/demo-compose|api/beta-waitlist|auth).*)',
+    '/((?!_next/static|_next/image|favicon.ico|demo|beta|privacy|api/demo-compose|api/beta-waitlist|auth).*)',
   ],
 };

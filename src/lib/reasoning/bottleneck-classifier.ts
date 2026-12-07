@@ -209,7 +209,7 @@ const SOFT_SIGNAL_RULES: SoftSignalRule[] = [
   { signal: 'medication_tetracyclines', bottleneck: 'INFLAM', weight: 0.10, label: 'Tétracyclines → ↓ Mg, ↓ Fe, ↓ Zn.' },
   { signal: 'medication_sulfonamides', bottleneck: 'INFLAM', weight: 0.10, label: 'Sulfamides → ↓ Mg, ↓ B12.' },
   // 💡 ISRS (hors livre)
-  { signal: 'medication_ssri', bottleneck: 'INFLAM', weight: 0.20, label: 'ISRS → ↓ Na (SIADH), ↓ iode (thyroïde), ↓ folate, ↓ mélatonine. PMID 41693783.' },
+  { signal: 'medication_ssri', bottleneck: 'INFLAM', weight: 0.20, label: 'ISRS → ↓ Na (SIADH), ↓ iode (thyroïde), ↓ folate, ↓ mélatonine. (PMID à vérifier).' },
   { signal: 'medication_ssri', bottleneck: 'IR', weight: 0.10, label: 'ISRS → prise poids fréquente (+2-5 kg). ↑ risque IR métabolique.' },
 ];
 

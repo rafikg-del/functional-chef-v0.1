@@ -54,8 +54,8 @@ LIV-16 quitte BLOCKED_HUMAN : le comité n’est plus le blocage. L’action hum
 | **LIV-25 strate DYSBIOSE ≥ 3** | **BLOCKED_HUMAN** | Pack partiel **1/3** ; interdiction d’inventer des cas |
 | **LIV-26/27** | **DRAFT_NEEDS_EXPERT** | 7/10, C1 80 % non poursuivie, **non signé** par le garant scientifique |
 | **SMQ LIV-11..13** | **DRAFT_NEEDS_EXPERT** | Pack `docs/quality/` brouillon, consultant qualité vacant |
-| **PMID ouverts** | **DRAFT_NEEDS_EXPERT** | LIV-17 : Sievenpiper PMID non résolu ; 27259976 introuvable ; sugar PMID NULL |
-| **Seed mapping 05** | **DRAFT_NEEDS_EXPERT** | Point-virgules prématurés dès la ligne 81 (LIV-17 §7.3) |
+| **PMID ouverts** | **DRAFT_NEEDS_EXPERT** | 2026-12-07 : PMIDs corrigés/validés via NCBI (`npm run validate:pmids`, 23432189 rétracté retiré). Reste ~26 citations « PMID à vérifier » (liste dans [PMIDS_AUDIT.md](PMIDS_AUDIT.md)) ; sugar PMID NULL |
+| **Seed mapping 05** | **DRAFT_NEEDS_EXPERT** | Corrigé 2026-12-07 : seeds 01–06 s'appliquent sur Postgres 17 et sont idempotents (ON CONFLICT) ; reste à valider contenu clinique |
 
 ---
 

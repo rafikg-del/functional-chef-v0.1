@@ -31,8 +31,8 @@ export const DEMO_LEVERS: CulinaryLever[] = [
     ebm_tier: 'T1',
     is_universal_star: true,
     dose_or_protocol: '≥40 ml/jour, dont une part à cru',
-    primary_reference: 'PREDIMED 2018 / Estruch 2013 NEJM',
-    pubmed_ids: ['23432189', '29897866'],
+    primary_reference: 'PREDIMED, Estruch 2018 NEJM',
+    pubmed_ids: ['29897866'],
   }),
   lever({
     id: 'L_LEGUMINOUSES_REGULAR',
@@ -44,7 +44,7 @@ export const DEMO_LEVERS: CulinaryLever[] = [
     is_universal_star: true,
     dose_or_protocol: '3-4 portions de 100-150 g cuites/semaine',
     primary_reference: 'Sievenpiper 2009 méta',
-    pubmed_ids: ['19465743'],
+    pubmed_ids: ['19526214'],
   }),
   lever({
     id: 'L_RESISTANT_STARCH',
@@ -91,8 +91,7 @@ export const DEMO_LEVERS: CulinaryLever[] = [
     ebm_tier: 'T1',
     is_universal_star: true,
     dose_or_protocol: '2-3 portions de 100-150 g/semaine',
-    primary_reference: 'Calder 2018 / Wei 2024 méta CRP',
-    pubmed_ids: ['29610056'],
+    primary_reference: 'Calder 2018 / Wei 2024 méta CRP (PMID à vérifier)',
   }),
   lever({
     id: 'L_CRUCIFEROUS_STEAM',
@@ -104,7 +103,7 @@ export const DEMO_LEVERS: CulinaryLever[] = [
     is_universal_star: true,
     dose_or_protocol: '4-5 portions/semaine, vapeur ≤4 min',
     primary_reference: 'Vermeulen 2008',
-    pubmed_ids: ['18975959'],
+    pubmed_ids: ['18950181'],
   }),
   lever({
     id: 'L_ANTHOCYANIN_BERRIES',
@@ -175,8 +174,8 @@ export const DEMO_LEVERS: CulinaryLever[] = [
     ebm_tier: 'T2',
     is_universal_star: false,
     dose_or_protocol: '0,5–1 g curcuma/j + poivre + EVOO chaud',
-    primary_reference: 'Sahebkar 2016 méta',
-    pubmed_ids: ['27259976'],
+    primary_reference: 'Sahebkar 2014 méta CRP',
+    pubmed_ids: ['23922235'],
   }),
   lever({
     id: 'L_GREEN_TEA_DAILY',

@@ -178,7 +178,7 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     // raw LLM output may echo patient data: server logs only, never the client.
     if (err instanceof ComposerError) {
-      console.error('[compose] composer failure:', err.message, err.raw_response);
+      console.error('[compose] composer failure:', err.message, `raw_response length=${err.raw_response?.length ?? 0}`);
       return NextResponse.json({ error: 'Composer failure', message: err.message }, { status: 502 });
     }
     console.error('[compose] unexpected composer error:', err);

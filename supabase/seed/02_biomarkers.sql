@@ -50,11 +50,11 @@ INSERT INTO biomarkers (id, name, unit, category, description, is_clinical) VALU
 ('FRUCTOSE_INTAKE', 'Apport fructose libre estimé', 'g/day', 'clinical', 'Sucrose, HFCS, SSB. Seuil alerte populationnel >50 g/j', true),
 ('FREE_SUGAR_PCT_ENERGY', 'Sucres libres (% apport énergétique)', '%', 'clinical', 'Cible UK ≤5%, alerte >10% (EASL/US guidelines)', true),
 -- New v0.2 enrichment biomarkers — SOPK, iron blockade, leaky gut
-('SHBG', 'SHBG (Sex Hormone Binding Globulin)', 'nmol/L', 'hormonal', 'Transporteur des hormones sexuelles. Basse dans l\'hyperinsulinémie, SOPK, péri-ménopause. Cible >50 nmol/L.', false),
+('SHBG', 'SHBG (Sex Hormone Binding Globulin)', 'nmol/L', 'hormonal', 'Transporteur des hormones sexuelles. Basse dans l''hyperinsulinémie, SOPK, péri-ménopause. Cible >50 nmol/L.', false),
 ('TSAT', 'Coefficient de saturation de la transferrine', '%', 'iron', 'Rapport fer sérique / capacité totale de fixation. Cible 20-40%. Bas = carence fonctionnelle ou absolue.', false),
 ('I_FABP', 'I-FABP (Intestinal Fatty Acid Binding Protein)', 'pg/mL', 'microbiome', 'Marqueur de lésion entérocytaire. Élevé si souffrance de la barrière intestinale. Cible <2000 pg/mL.', false),
 ('LBP', 'LBP (Lipopolysaccharide Binding Protein)', 'µg/mL', 'microbiome', 'Marqueur indirect de translocation endotoxinique (LPS). Élevé si voie leak active. Cible <10 µg/mL.', false),
--- α-HB (alpha-hydroxybutyrate) — nouveau marqueur IR/MASLD (PMID 42440805, 2026)
+-- α-HB (alpha-hydroxybutyrate) — nouveau marqueur IR/MASLD (Zhang 2026 Front Nutr, PMID 42440805)
 ('A_HYDROXYBUTYRATE', 'α-hydroxybutyrate', 'µmol/L', 'metabolic', 'Métabolite précoce de dysfonction glycogénique hépatique. Élevé dans T2DM avec MASLD. Discriminant pour le phénotype hepatic_masld. Source: Zhang 2026 Front Nutr.', false),
 -- HOMOCYSTEINE — marqueur standard toxico-nutritionnel
 ('HOMOCYSTEINE', 'Homocystéine totale', 'µmol/L', 'nutritionnel', 'Acide aminé soufré. Élevé = déficit B6/B9/B12 ou stress oxydatif. Facteur de risque CV indépendant. Cible <15 µmol/L.', false),
@@ -73,7 +73,7 @@ INSERT INTO biomarkers (id, name, unit, category, description, is_clinical) VALU
 -- B6 (P5P) — cofacteur CBS, transsulfuration, neurotransmetteurs
 ('B6_P5P', 'Vitamine B6 active (P5P)', 'nmol/L', 'vitamin', 'Cofacteur CBS (transsulfuration homocystéine → glutathion), AADC (synthèse dopamine/sérotonine). Cible >30 nmol/L.', false),
 -- CoQ10 — ubiquinone, transporteur mitochondrial
-('COQ10', 'Coenzyme Q10 (ubiquinone)', 'µmol/L', 'mitochondrial', 'Transporteur d\'électrons mitochondrial. Statines ↓ CoQ10. Cible >0.5 µmol/L.', false),
+('COQ10', 'Coenzyme Q10 (ubiquinone)', 'µmol/L', 'mitochondrial', 'Transporteur d''électrons mitochondrial. Statines ↓ CoQ10. Cible >0.5 µmol/L.', false),
 -- Iode (iode urinaire) — fonction thyroïdienne
 ('IODINE', 'Iode urinaire', 'µg/L', 'thyroid', 'Oligoélément essentiel à la synthèse des hormones thyroïdiennes. Carence fréquente. Cible >100 µg/L.', false),
 -- Vitamine D (25-OH) — immunité, inflammation, calcium
@@ -83,7 +83,7 @@ INSERT INTO biomarkers (id, name, unit, category, description, is_clinical) VALU
 -- Vitamine E (alpha-tocophérol) — antioxydant membranaire
 ('VITAMIN_E', 'Vitamine E (alpha-tocophérol)', 'mg/L', 'vitamin', 'Antioxydant liposoluble majeur. Protège membranes des AGEs. Cible >12 mg/L.', false),
 -- Sodium sérique
-('SODIUM', 'Sodium', 'mmol/L', 'electrolyte', 'Électrolyte principal extracellulaire. Marqueur d\'hydratation, fonction surrénale. Cible 135-145 mmol/L.', false),
+('SODIUM', 'Sodium', 'mmol/L', 'electrolyte', 'Électrolyte principal extracellulaire. Marqueur d''hydratation, fonction surrénale. Cible 135-145 mmol/L.', false),
 -- Potassium sérique
 ('POTASSIUM', 'Potassium', 'mmol/L', 'electrolyte', 'Électrolyte intracellulaire. Cofacteur enzymatique. Cible 3.5-5.0 mmol/L.', false),
 -- Cuivre sérique total
@@ -91,7 +91,7 @@ INSERT INTO biomarkers (id, name, unit, category, description, is_clinical) VALU
 -- Céruloplasmine — transporteur cuivre, acute phase
 ('CERULOPLASMIN', 'Céruloplasmine', 'mg/dL', 'mineral', 'Transporteur du cuivre. Acute phase reactant. Cible 20-60 mg/dL.', false),
 -- SAM/SAH ratio — ratio méthylation/déméthylation
-('SAM_SAH_RATIO', 'Ratio SAM/SAH', '', 'methylation', 'Ratio S-adénosylméthionine/S-adénosylhomocystéine. Reflet de l\'efficacité de la méthylation. Cible >4.0.', false),
+('SAM_SAH_RATIO', 'Ratio SAM/SAH', '', 'methylation', 'Ratio S-adénosylméthionine/S-adénosylhomocystéine. Reflet de l''efficacité de la méthylation. Cible >4.0.', false),
 -- HVA (homovanillate) — catabolite dopamine (urinaire)
 ('HVA', 'Acide homovanillique (HVA)', 'µmol/gCr', 'methylation', 'Catabolite final de la dopamine via COMT. Bas si COMT ralenti. Marqueur neuro-métabolique.', false),
 -- VMA (vanilmandélate) — catabolite adrénaline/noradrénaline
@@ -105,6 +105,8 @@ INSERT INTO biomarkers (id, name, unit, category, description, is_clinical) VALU
 ('BPA_URINE', 'Bisphénol A urinaire', 'µg/L', 'toxic', 'Perturbateur endocrinien. Plastiques, canettes. Cible <2 µg/L.', false),
 -- Mycotoxines
 ('OCHRATOXIN', 'Ochratoxine A sérique', 'µg/L', 'toxic', 'Mycotoxine néphrotoxique et immunotoxique. Moisissures alimentaires. Cible <0.5 µg/L.', false),
-('HIPPURATE', 'Acide hippurique urinaire', 'µmol/L', 'toxic', 'Métabolite des solvants organiques (toluène). Marqueur d\'exposition. Cible <50 µmol/L.', false),
+('HIPPURATE', 'Acide hippurique urinaire', 'µmol/L', 'toxic', 'Métabolite des solvants organiques (toluène). Marqueur d''exposition. Cible <50 µmol/L.', false),
 -- Vitamine C (ascorbate) — cofacteur D5D/D6D, antioxydant
-('VITAMIN_C', 'Vitamine C (acide ascorbique)', 'mg/L', 'vitamin', 'Cofacteur des désaturases D5D/D6D (conversion PUFA). Antioxydant plasmatique majeur. Synergique avec vitamine E. Cible >8 mg/L.', false);
+('VITAMIN_C', 'Vitamine C (acide ascorbique)', 'mg/L', 'vitamin', 'Cofacteur des désaturases D5D/D6D (conversion PUFA). Antioxydant plasmatique majeur. Synergique avec vitamine E. Cible >8 mg/L.', false
+)
+ON CONFLICT (id) DO NOTHING;

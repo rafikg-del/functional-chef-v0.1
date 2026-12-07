@@ -23,7 +23,6 @@ export async function middleware(request: NextRequest) {
 
   // Skip auth for public pages
   if (pathname.startsWith('/prescription') ||
-      pathname.startsWith('/test-parser') ||
       pathname.startsWith('/api/beta-waitlist') ||
       pathname.startsWith('/api/demo-compose')) {
     return NextResponse.next({ request: { headers: request.headers } });

@@ -4,6 +4,25 @@
 
 ---
 
+## Mise à jour du 2026-12-07 (vérification NCBI esummary)
+
+Source de vérité : correspondances vérifiées via NCBI E-utilities. Règle : un PMID n'est conservé que si son 1er auteur et son année (±1) correspondent à la citation ; sinon il est remplacé par un PMID vérifié, ou **supprimé** (jamais inventé).
+
+- **23432189 (Estruch 2013 NEJM) est RÉTRACTÉ** (plus ✅) : remplacé partout par la republication Estruch 2018 NEJM, **29897866**.
+- PMIDs de la liste noire retirés de `src/` et `supabase/seed/` : 23432189, 19465743, 27259976, 28287520, 26370069, 24717358, 19655120, 29345063, 30122554, 38522468, 28335762, 18975959, 29610056 (garde-fou : `src/lib/__tests__/pmids-static.test.ts`).
+- Corrections principales : Sievenpiper 2009 → 19526214 ; Vermeulen 2008 → 18950181 ; Sahebkar 2016 → Sahebkar 2014 (23922235) ; Shishehbor 2017 → 28292654 ; Shukla 2015 → 26106234 ; Schwingshackl 2017 → 28394365 ; Afshin 2014 → 24898241 ; Calder 2018 (Proc Nutr Soc) → 29039280 ; Sutton 2018 → 29754952 ; ligne Tricò 2024 supprimée (PMID sans rapport) ; autres leviers de `04_culinary_levers.sql` remappés (voir `git diff`).
+- Mentions « méta » corrigées en « revue » quand la source est une revue (Kelley 2018, Nieto 2018, Kim 2018, Mashhadi 2013…).
+- `bottleneck-classifier.ts` : PMID 41693783 (case report SIADH, Jiang 2026) retiré — ne soutient pas la ligne ISRS → Na/iode/folate/mélatonine.
+- Outil de contrôle : `npm run validate:pmids` (réseau, job CI non bloquant) vérifie existence, rétractation et cohérence 1er auteur ↔ citation. Dernier passage : **tous valides** (92 PMIDs uniques).
+
+### Citations encore « PMID à vérifier » (texte conservé, PMID absent)
+
+L_FATTY_FISH_2X (Calder 2018 / Wei 2024) · L_CINNAMON_POLYPHENOLS (Davis 2017) · L_CHIA_SEEDS (Toscano 2015) · L_AVOCADO_DAILY (Petersen 2021) · L_NUTS_MIX_30G (Salas-Salvadó 2008) · L_GINGER_FRESH (Marx 2021) · L_GARLIC_RAW (Schwingshackl 2020) · L_POMEGRANATE_JUICE_WEEKLY (Banihani 2017) · L_COFFEE_FILTER (Grosso 2016) · L_PSYLLIUM_FIBER (McRorie 2015) · L_GREEN_BANANA_FLOUR (Cassani 2020) · L_MISO_FERMENTED (Rios-Hoyo 2016 / Nakanishi 2010) · L_KIMCHI_SAUERKRAUT (Sun 2020 / Han 2020) · L_DIVERSE_SALAD_RAW (Cunha 2024) · L_MEAL_TIMING_12H (Currenti 2021) · L_SLOW_EATING (Zhu 2018) · L_HYDRATION_OPTIMAL (Perrier 2013 / Armstrong 2012) · L_MUSHROOMS_WEEKLY (Chandra 2021) · L_CITRUS_POLYPHENOLS (Tholstrup 2018) · L_SATURATED_FAT_SWAP (Wang 2016) · L_PSYLLIUM_FIBER_ANDERSON (Anderson 1991, ex-doublon de L_PSYLLIUM_FIBER) · L_GREEN_TEA_MATCHA (Zheng 2011) · L_TURMERIC_BLACKPEPPER (Shehzad 2013) · L_BERRIES_ANTHOCYANINS (Zhu 2011) · L_BONE_BROTH_COLLAGEN (Al-Nakkash 2024) · bottleneck-classifier (ISRS, signal `medication_ssri`) · `catalog.ts` L_FATTY_FISH (Calder/Wei).
+
+Le reste du document ci-dessous est l'audit initial du 14 juillet 2026 (historique).
+
+---
+
 ## Résumé
 
 | Métrique | Nombre |
@@ -24,11 +43,11 @@
 
 | Levier | PMID | Référence vérifiée | Source |
 |--------|------|-------------------|--------|
-| L_EVOO_PRIMARY | 23432189 | Estruch 2013 NEJM — PREDIMED primary prevention CV | ✅ |
+| L_EVOO_PRIMARY | 23432189 | Estruch 2013 NEJM — PREDIMED primary prevention CV | ❌ **RÉTRACTÉ** (retiré le 2026-12-07 ; remplacé par la republication 29897866) |
 | L_EVOO_PRIMARY | 29897866 | Estruch 2018 NEJM — PREDIMED supplemented with EVOO/nuts | ✅ |
 | L_PLANT_DIVERSITY_30 | 29795809 | McDonald 2018 American Gut Project | ✅ |
 | L_FERMENTED_DAILY | 34256014 | Wastyk 2021 Cell — fermented diets immune status | ✅ |
-| L_FATTY_FISH_2X | 29610056 | Calder/Innes 2018 — Omega-6 and inflammation | ✅ |
+| L_FATTY_FISH_2X | 29610056 | Innes 2018 — Omega-6 and inflammation (≠ Calder/Wei) | ❌ supprimé le 2026-12-07 |
 | L_ANTHOCYANIN_BERRIES | 20047325 | Krikorian 2010 — Blueberry memory older adults | ✅ |
 | L_FOOD_SEQUENCE | 26106234 | Shukla 2015 Diabetes Care — food order glucose | ✅ |
 | L_POSTPRANDIAL_WALK | 27747394 | Reynolds 2016 Diabetologia — walk after meals | ✅ |

@@ -27,7 +27,7 @@ import type {
 const LEVERS: CulinaryLever[] = [
   // Universal stars
   { id: 'L_EVOO', name_fr: "Huile d'olive EVOO", description: 'Huile d\'olive extra vierge riche en MUFA et polyphénols', category: 'ingredient', ebm_tier: 'T1', is_universal_star: true, expected_effect: 'Anti-inflammatory', active: true },
-  { id: 'L_LEGUMINOUSES', name_fr: 'Légumineuses', description: 'Lentilles, pois chiches, haricots — fibres et amidon résistant', category: 'ingredient', ebm_tier: 'T1', is_universal_star: true, expected_effect: 'HbA1c -0.48%', dose_or_protocol: '3-4x/sem', primary_reference: 'Sievenpiper 2009', pubmed_ids: ['19465743'], active: true },
+  { id: 'L_LEGUMINOUSES', name_fr: 'Légumineuses', description: 'Lentilles, pois chiches, haricots — fibres et amidon résistant', category: 'ingredient', ebm_tier: 'T1', is_universal_star: true, expected_effect: 'HbA1c -0.48%', dose_or_protocol: '3-4x/sem', primary_reference: 'Sievenpiper 2009', pubmed_ids: ['19526214'], active: true },
   { id: 'L_RESISTANT_STARCH', name_fr: 'Amidon résistant', description: 'Cuisson puis refroidissement 24h pour former amidon résistant RS3', category: 'preparation', ebm_tier: 'T1', is_universal_star: true, expected_effect: '↓ AUC glucose', active: true },
   { id: 'L_PLANT_DIVERSITY', name_fr: 'Diversité 30 plantes', description: '≥30 espèces végétales différentes par semaine', category: 'ingredient', ebm_tier: 'T1', is_universal_star: true, expected_effect: '↑ diversité microbiote', active: true },
   { id: 'L_FERMENTED', name_fr: 'Fermentés', description: 'Aliments lactofermentés vivants (choucroute crue, kimchi, kéfir)', category: 'fermentation', ebm_tier: 'T1', is_universal_star: true, expected_effect: '↑ diversité +10%', active: true },
